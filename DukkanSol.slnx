@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Dukkan.Api/Dukkan.Api.csproj" />
+  <Project Path="Dukkan.Application/Dukkan.Application.csproj" />
+  <Project Path="Dukkan.Domain/Dukkan.Domain.csproj" />
+  <Project Path="Dukkan.Infrastructure/Dukkan.Infrastructure.csproj" />
+</Solution>
