@@ -1,32 +1,27 @@
-﻿using Dukkan.Domain.Enums;
-using Dukkan.Domain.Models;
+using Dukkan.Domain.Enums;
 using Dukkan.Domain.Models.PaymentModule;
 using Dukkan.Domain.Models.Users;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Dukkan.Domain.Models.OrderModule
 {
     public class Order : BaseClass
     {
-        [Required]
-        public DateTime OrderDate { get; set; }
+        public DateTime OrderDate { get; set; } = DateTime.UtcNow;
 
-        [Required]
-        public OrderStatus Status { get; set; }
+        // Rule 7: a new order starts as Pending
+        public OrderStatus Status { get; set; } = OrderStatus.Pending;
 
-        [Required]
         public decimal TotalAmount { get; set; }
 
-        [Required]
         public int CustomerId { get; set; }
 
-        public Customer Customer { get; set; }
+        public Customer Customer { get; set; } = null!;
 
-        public Payment Payment { get; set; }
+        public Payment? Payment { get; set; }
 
-        public ICollection<OrderItem> OrderItems { get; set; }= new List<OrderItem>();
+        public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+
+        public void CalculateTotal()
+            => TotalAmount = OrderItems.Sum(i => i.Quantity * i.UnitPrice);
     }
 }

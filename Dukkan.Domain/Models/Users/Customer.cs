@@ -1,23 +1,22 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using Dukkan.Domain.Models;
 using Dukkan.Domain.Models.OrderModule;
 
 namespace Dukkan.Domain.Models.Users
 {
     public class Customer : BaseClass
     {
-        [Required]
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
 
-        [Required]
-        [EmailAddress]
-        public string Email { get; set; }
+        public string Email { get; set; } = string.Empty;
 
-        [Required]
-        public string PhoneNumber { get; set; }
+        // Optional: a customer can register without them
+        public string? PhoneNumber { get; set; }
 
-        public ICollection<Order> Orders { get; set; }
-            = new List<Order>();
+        public string? Address { get; set; }
+
+        // The Id of the login (AppUser) that owns this customer.
+        // A plain string, because Domain cannot see Identity (Infrastructure).
+        public string? UserId { get; set; }
+
+        public ICollection<Order> Orders { get; set; } = new List<Order>();
     }
 }

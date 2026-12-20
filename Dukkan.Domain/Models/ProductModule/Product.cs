@@ -1,28 +1,42 @@
-﻿using Dukkan.Domain.Models;
 using Dukkan.Domain.Models.OrderModule;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 
 namespace Dukkan.Domain.Models.ProductModule
 {
     public class Product : BaseClass
     {
-        [Required]
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         public string? Description { get; set; }
 
-        [Required]
         public decimal Price { get; set; }
 
-        [Required]
         public int StockQuantity { get; set; }
 
-        [Required]
         public int CategoryId { get; set; }
 
-        public Category Category { get; set; }
+        public Category Category { get; set; } = null!;
 
         public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+
+        // Rule 4: stock can never go below zero. Anything that sells a product goes through here.
+        public void ReduceStock(int quantity)
+        {
+            if (quantity <= 0)
+                throw new ArgumentException("Quantity must be positive.");
+
+            if (quantity > StockQuantity)
+                throw new InvalidOperationException($"Only {StockQuantity} left of {Name}.");
+
+            StockQuantity -= quantity;
+        }
+
+        // Used when an order is cancelled
+        public void RestoreStock(int quantity)
+        {
+            if (quantity <= 0)
+                throw new ArgumentException("Quantity must be positive.");
+
+            StockQuantity += quantity;
+        }
     }
 }

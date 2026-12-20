@@ -3,7 +3,7 @@
     public enum OrderStatus
     {
         Pending,
-        paid, 
+        Paid,
         Shipped,
         Delivered,
         Cancelled

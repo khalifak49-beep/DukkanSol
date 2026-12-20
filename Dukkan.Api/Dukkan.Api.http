@@ -1,6 +1,60 @@
-@Dukkan.Api_HostAddress = http://localhost:5135
+@host = http://localhost:5135
+# Paste the token from login here
+@token = paste-token-here
 
-GET {{Dukkan.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register (gives a token right away)
+POST {{host}}/api/auth/register
+Content-Type: application/json
 
-###
+{ "fullName": "Mariam", "email": "admin@dukkan.om", "password": "Admin12345!" }
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@dukkan.om", "password": "Admin12345!" }
+
+### Products, page by page (open to everyone)
+GET {{host}}/api/products?pageNumber=1&pageSize=10
+
+### Search and filter
+GET {{host}}/api/products?search=cup&categoryId=1
+
+### Create a category (Admin)
+POST {{host}}/api/categories
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Kitchen", "description": "Pots and cups" }
+
+### Create a product (Admin)
+POST {{host}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Tea cup", "description": null, "price": 2.5, "stockQuantity": 20, "categoryId": 1 }
+
+### Place an order (logged-in customer)
+POST {{host}}/api/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "items": [ { "productId": 1, "quantity": 2 } ] }
+
+### My orders
+GET {{host}}/api/orders/mine
+Authorization: Bearer {{token}}
+
+### Pay for an order: CashOnDelivery, Card or BankTransfer
+POST {{host}}/api/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "orderId": 1, "method": "Card" }
+
+### Move an order to Shipped (Admin)
+PATCH {{host}}/api/orders/1/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "status": "Shipped" }

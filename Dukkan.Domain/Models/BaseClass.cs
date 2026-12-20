@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Dukkan.Domain.Models
 {
-    public class BaseClass
+    public abstract class BaseClass
     {
         public int Id { get; set; }
     }
